@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Crop Recommendation{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e6fffa, #f3e8ff);
+            min-height: 100vh;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 18px;
+            background: rgba(15, 23, 42, 0.9);
+            color: #f9fafb;
+        }
+        .nav-left {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .nav-links a {
+            color: #e5e7eb;
+            text-decoration: none;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        .page-container {
+            max-width: 1100px;
+            margin: 20px auto 30px;
+            padding: 0 15px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px 18px 22px;
+            box-shadow: 0 15px 40px rgba(55, 65, 81, 0.15);
+        }
+        .flash {
+            margin-bottom: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+        .flash-success { background: #dcfce7; color: #166534; }
+        .flash-info { background: #e0f2fe; color: #075985; }
+        .flash-warning { background: #fef9c3; color: #854d0e; }
+        .flash-danger { background: #fee2e2; color: #b91c1c; }
+        .btn {
+            display: inline-block;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #34d399, #4f46e5);
+            color: white;
+            text-decoration: none;
+        }
+        .btn-sm { padding: 5px 10px; font-size: 0.75rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th { background: #f3f4f6; }
+        .badge-soft {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+        .badge-status {
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+        }
+        .badge-ok { background: #dcfce7; color: #166534; }
+        .badge-pending { background: #fef9c3; color: #854d0e; }
+        .badge-admin { background: #e0f2fe; color: #1d4ed8; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-left">🌾 Crop Recommendation</div>
+        <div class="nav-links">
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('index') }}">Predict</a>
+                <a href="{{ url_for('history') }}">My History</a>
+                {% if session.get('is_admin') %}
+                    <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+                    <a href="{{ url_for('admin_users') }}">Users</a>
+                    <a href="{{ url_for('admin_train') }}">Train</a>
+                    <a href="{{ url_for('admin_performance') }}">Performance</a>
+                {% endif %}
+                <span class="badge-soft">Hi, {{ session.get('username') }}</span>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="page-container">
+        {% with messages = get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <div class="card">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

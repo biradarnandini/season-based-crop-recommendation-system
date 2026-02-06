@@ -1,0 +1,55 @@
+{
+  "accuracy": 0.9111111111111111,
+  "classes": [
+    "cotton",
+    "maize",
+    "mungbean",
+    "rice",
+    "wheat"
+  ],
+  "confusion_matrix": [
+    [
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      6,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      9,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      8
+    ]
+  ],
+  "report": "              precision    recall  f1-score   support\n\n      cotton       0.90      1.00      0.95         9\n       maize       0.86      0.67      0.75         9\n    mungbean       1.00      1.00      1.00         9\n        rice       0.90      1.00      0.95         9\n       wheat       0.89      0.89      0.89         9\n\n    accuracy                           0.91        45\n   macro avg       0.91      0.91      0.91        45\nweighted avg       0.91      0.91      0.91        45\n",
+  "per_class_accuracy": {
+    "cotton": 1.0,
+    "maize": 0.6666666666666666,
+    "mungbean": 1.0,
+    "rice": 1.0,
+    "wheat": 0.8888888888888888
+  }
+}

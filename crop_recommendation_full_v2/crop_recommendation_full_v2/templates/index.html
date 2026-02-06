@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Crop Recommendation - Main{% endblock %}
+{% block content %}
+<h2 style="margin-top: 0;">Crop Recommendation – Main Output</h2>
+<p style="font-size: 0.9rem; color: #4b5563;">
+    Enter soil nutrients and weather conditions to get a recommended crop.
+</p>
+
+<form method="POST" action="{{ url_for('index') }}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px;">
+        <div>
+            <label>Season</label>
+            <input type="text" name="season" value="{{ input_data.season }}" placeholder="kharib/rabi/zaid"
+                   style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+        </div>
+        <div>
+            <label>Soil Type</label>
+            <input type="text" name="soil_type" value="{{ input_data.soil_type }}" placeholder="Black, Loamy, Alluvial..."
+                   style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+        </div>
+        <div>
+            <label>N - Nitrogen</label>
+            <input type="number" step="0.1" name="N" value="{{ input_data.N }}" placeholder="e.g., 90"
+                   style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+        </div>
+        <div>
+            <label>P - Phosphorous</label>
+            <input type="number" step="0.1" name="P" value="{{ input_data.P }}" placeholder="e.g., 42"
+                   style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+        </div>
+        <div>
+            <label>K - Potassium</label>
+            <input type="number" step="0.1" name="K" value="{{ input_data.K }}" placeholder="e.g., 43"
+                   style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+        </div>
+        <div>
+            <label>Temperature (°C)</label>
+            <input type="number" step="0.1" name="temperature" value="{{ input_data.temperature }}" placeholder="e.g., 22"
+                   style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+        </div>
+        <div>
+            <label>Humidity (%)</label>
+            <input type="number" step="0.1" name="humidity" value="{{ input_data.humidity }}" placeholder="e.g., 80"
+                   style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+        </div>
+        <div>
+            <label>Soil pH</label>
+            <input type="number" step="0.1" name="ph" value="{{ input_data.ph }}" placeholder="e.g., 6.5"
+                   style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+        </div>
+        <div>
+            <label>Rainfall (mm)</label>
+            <input type="number" step="0.1" name="rainfall" value="{{ input_data.rainfall }}" placeholder="e.g., 200"
+                   style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+        </div>
+    </div>
+
+    <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+        <button type="submit" class="btn">Predict Crop</button>
+    </div>
+</form>
+
+{% if prediction %}
+    <div style="margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: #ecfeff; border: 1px solid #7dd3fc;">
+        <div style="font-size: 0.9rem; color: #0f172a;">Recommended Crop:</div>
+        <div style="font-size: 1.2rem; font-weight: 700; text-transform: capitalize; margin-top: 3px;">
+            {{ prediction }}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

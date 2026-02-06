@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h2 style="margin-top: 0;">Register</h2>
+<form method="POST" action="{{ url_for('register') }}" style="max-width: 420px;">
+    <div style="margin-bottom: 10px;">
+        <label>Username</label><br>
+        <input type="text" name="username" required
+               style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Email</label><br>
+        <input type="email" name="email" required
+               style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Password</label><br>
+        <input type="password" name="password" required
+               style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Confirm Password</label><br>
+        <input type="password" name="confirm" required
+               style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+    </div>
+    <button type="submit" class="btn">Register</button>
+</form>
+<p style="margin-top: 10px; font-size: 0.85rem;">
+    After registration, admin must approve your account before you can login.
+</p>
+{% endblock %}

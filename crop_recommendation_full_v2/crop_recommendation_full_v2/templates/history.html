@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}My Prediction History{% endblock %}
+{% block content %}
+<h2 style="margin-top: 0;">My Prediction History</h2>
+{% if rows and rows|length > 0 %}
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date/Time</th>
+                    <th>Season</th>
+                    <th>Soil</th>
+                    <th>N</th>
+                    <th>P</th>
+                    <th>K</th>
+                    <th>Temp</th>
+                    <th>Humidity</th>
+                    <th>pH</th>
+                    <th>Rainfall</th>
+                    <th>Predicted Crop</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for r in rows %}
+                <tr>
+                    <td>{{ r["created_at"] }}</td>
+                    <td>{{ r["season"] }}</td>
+                    <td>{{ r["soil_type"] }}</td>
+                    <td>{{ r["N"] }}</td>
+                    <td>{{ r["P"] }}</td>
+                    <td>{{ r["K"] }}</td>
+                    <td>{{ r["temperature"] }}</td>
+                    <td>{{ r["humidity"] }}</td>
+                    <td>{{ r["ph"] }}</td>
+                    <td>{{ r["rainfall"] }}</td>
+                    <td style="text-transform: capitalize;">{{ r["predicted_crop"] }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p style="font-size: 0.9rem;">No predictions saved yet.</p>
+{% endif %}
+{% endblock %}

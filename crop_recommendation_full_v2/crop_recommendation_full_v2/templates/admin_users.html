@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<h2 style="margin-top: 0;">Manage Users</h2>
+<div style="overflow-x: auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for u in users %}
+            <tr>
+                <td>{{ u["id"] }}</td>
+                <td>{{ u["username"] }}</td>
+                <td>{{ u["email"] }}</td>
+                <td>
+                    {% if u["is_admin"] %}
+                        <span class="badge-status badge-admin">Admin</span>
+                    {% else %}
+                        User
+                    {% endif %}
+                </td>
+                <td>
+                    {% if u["is_admin"] %}
+                        <span class="badge-status badge-ok">Active</span>
+                    {% else %}
+                        {% if u["is_active"] %}
+                            <span class="badge-status badge-ok">Active</span>
+                        {% else %}
+                            <span class="badge-status badge-pending">Pending</span>
+                        {% endif %}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not u["is_admin"] %}
+                        <form method="POST" action="{{ url_for('admin_toggle_user', user_id=u['id']) }}">
+                            {% if u["is_active"] %}
+                                <button type="submit" class="btn btn-sm" style="background:#6b7280;">Disable</button>
+                            {% else %}
+                                <button type="submit" class="btn btn-sm">Approve</button>
+                            {% endif %}
+                        </form>
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

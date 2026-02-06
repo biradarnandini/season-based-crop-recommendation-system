@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Model Performance{% endblock %}
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+{% block content %}
+<h2 style="margin-top: 0;">Model Performance – Graphs</h2>
+
+{% if not metrics %}
+    <p style="font-size: 0.9rem;">No metrics available. Please train the model first.</p>
+{% else %}
+    <p style="font-size: 0.9rem; color: #4b5563;">
+        Overall accuracy: <strong>{{ (metrics['accuracy'] * 100) | round(2) }}%</strong>
+    </p>
+
+    <div style="max-width: 600px; margin-top: 18px;">
+        <h3 style="font-size: 0.95rem; margin-bottom: 6px;">Per-class Accuracy</h3>
+        <canvas id="perClassChart"></canvas>
+    </div>
+
+    <div style="margin-top: 24px; overflow-x: auto;">
+        <h3 style="font-size: 0.95rem; margin-bottom: 6px;">Confusion Matrix</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Actual \ Predicted</th>
+                    {% for cls in metrics['classes'] %}
+                        <th>{{ cls }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+               {% for row in metrics['confusion_matrix'] %}
+    <tr>
+        <td><strong>{{ metrics['classes'][loop.index0] }}</strong></td>
+        {% for val in row %}
+            <td>{{ val }}</td>
+        {% endfor %}
+    </tr>
+{% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const perClassData = {{ metrics['per_class_accuracy'] | tojson }};
+        const labels = Object.keys(perClassData);
+        const values = Object.values(perClassData).map(v => v * 100);
+
+        const ctx = document.getElementById('perClassChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Accuracy (%)',
+                    data: values,
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { stepSize: 10 }
+                    }
+                }
+            }
+        });
+    </script>
+{% endif %}
+{% endblock %}

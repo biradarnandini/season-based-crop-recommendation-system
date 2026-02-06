@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Train Model{% endblock %}
+{% block content %}
+<h2 style="margin-top: 0;">Train / Retrain Model</h2>
+<p style="font-size: 0.9rem; color: #4b5563;">
+    This will train a Random Forest model using <code>data/crop_data.csv</code> with features
+    <strong>N, P, K, temperature, humidity, ph, rainfall</strong> and target <strong>label</strong> (crop name).
+</p>
+<form method="POST" action="{{ url_for('admin_train') }}">
+    <button type="submit" class="btn">Train Model</button>
+</form>
+
+{% if metrics %}
+    <div style="margin-top: 18px;">
+        <h3 style="margin-bottom: 4px;">Latest Training Metrics</h3>
+        <p style="font-size: 0.85rem;">
+            Accuracy: <strong>{{ (metrics['accuracy'] * 100) | round(2) }}%</strong>
+        </p>
+        <details>
+            <summary style="font-size: 0.85rem; cursor: pointer;">View classification report</summary>
+            <pre style="white-space: pre-wrap; background: #f9fafb; padding: 8px; border-radius: 8px; border: 1px solid #e5e7eb; margin-top: 8px;">
+{{ metrics['report'] }}
+            </pre>
+        </details>
+    </div>
+{% else %}
+    <p style="margin-top: 10px; font-size: 0.9rem;">No metrics yet. Train the model to see performance.</p>
+{% endif %}
+{% endblock %}

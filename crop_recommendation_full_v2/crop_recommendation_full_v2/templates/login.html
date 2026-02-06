@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h2 style="margin-top: 0;">Login</h2>
+<form method="POST" action="{{ url_for('login') }}" style="max-width: 380px;">
+    <div style="margin-bottom: 10px;">
+        <label>Email</label><br>
+        <input type="email" name="email" required
+               style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Password</label><br>
+        <input type="password" name="password" required
+               style="width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #d1d5db;">
+    </div>
+    <button type="submit" class="btn">Login</button>
+</form>
+<p style="margin-top: 10px; font-size: 0.85rem;">
+    New user? <a href="{{ url_for('register') }}">Register here</a>.
+</p>
+{% endblock %}
